@@ -27,7 +27,7 @@ pnpm add @holtjs/server
 | `@holtjs/server/trace` | Spans, events and metrics for a Worker app hosted on Holt: `instrument`, `instrumentObject`, `trace`, `route`, `holt.event`; a no-op elsewhere |
 | `@holtjs/server/writebehind` | `WriteBehind<V>`: a map kept in memory and written to storage in batches |
 
-**Runtime.** `Room` and the actors extend `DurableObject` from `cloudflare:workers`, so they need a Workers or workerd runtime; this is not a general Node.js server. A TypeScript project needs the Workers runtime types, from `@cloudflare/workers-types` or `wrangler types`. `@holtjs/server/trace` needs the `nodejs_als` (or `nodejs_compat`) compatibility flag.
+**Runtime.** `Room` and the actors extend `DurableObject` from `cloudflare:workers`, so they need a Workers or workerd runtime; this is not a general Node.js server. A TypeScript project needs the Workers runtime types, from `@cloudflare/workers-types` or `wrangler types`. The root entry, `/actor`, `/migrate` and `/trace` import `node:async_hooks`, so a Worker that uses them needs the `nodejs_als` (or `nodejs_compat`) compatibility flag.
 
 ## @holtjs/client
 

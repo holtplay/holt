@@ -51,9 +51,9 @@ Two of them depend on a sibling, which the package manager installs with them: `
 
 ## Where each one runs
 
-- **Anywhere JavaScript runs** (browser, Workers, Node, Bun): `wire`, `kernel`, `game`, `games`, `spatial`, `navigation`, and the shared parts of `meeting` and `whiteboard`. They have no DOM, no clock of their own and no network.
-- **Cloudflare Workers or workerd**: `server`, `flags`, `agent`. Their Durable Object entries import `cloudflare:workers`, so they load only there; the pages for each package say which entries are free of that import.
-- **The browser**: `client`, `browser`, and the client entries of `meeting`, `whiteboard` and `flags`.
+- **Anywhere JavaScript runs** (browser, Workers, Node, Bun): `wire`, `kernel`, `game`, `games`, `spatial`, `navigation`, and the shared parts of `meeting` and `whiteboard`. They have no DOM and no network; the game rules and the codecs never read a clock (`GameHost` in `@holtjs/game` defaults to `Date.now` and accepts your own).
+- **Cloudflare Workers or workerd**: `server` and `flags`. Their Durable Object entries import `cloudflare:workers`, so those load only there; the page for each package says which entries are free of that import. `agent` is written for Workers but needs only Web Crypto and `fetch`.
+- **The browser**: `client`, `browser`, `@holtjs/meeting/client` and the `<holt-flags-admin>` element of `flags`. `@holtjs/whiteboard/client` has no DOM dependency.
 
 ## How they fit
 
