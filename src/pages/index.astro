@@ -205,6 +205,16 @@ const url = (path: string) => `${base}${path.replace(/^\/+/, '')}`;
               <span>Voice &amp; Dictation SDK</span>
             </a>
           </div>
+
+          <div class="kp-pkg-group">
+            <div class="kp-pkg-title">
+              <span>Realtime</span>
+            </div>
+            <a href={url('realtime/')} class="kp-tree-link">
+              <span class="kp-tree-dot"></span>
+              <span>Rooms, Games &amp; Collaboration</span>
+            </a>
+          </div>
         </nav>
 
         <div class="kp-sidebar-foot">
@@ -520,6 +530,16 @@ juice.<span class="cf">shake</span>(<span class="cn">0.32</span>);
               </p>
               <a href={url('live/')} class="kp-key-slate">Live Docs →</a>
             </article>
+
+            <article class="kp-card kp-eco-box">
+              <h3 style="color:var(--kp-sky);">Realtime &amp; collaboration</h3>
+              <p>
+                Authoritative rooms and live documents on Durable Objects, a binary wire codec,
+                turn-based game rules, meetings, whiteboards and spatial queries: fourteen
+                packages, each published on its own.
+              </p>
+              <a href={url('realtime/')} class="kp-key-slate">Realtime Docs →</a>
+            </article>
           </section>
 
           <footer class="kp-card kp-footer">
@@ -528,6 +548,7 @@ juice.<span class="cf">shake</span>(<span class="cn">0.32</span>);
               <a href={url('stage/')}>Stage</a>
               <a href={url('craft/')}>Craft</a>
               <a href={url('live/')}>Live</a>
+              <a href={url('realtime/')}>Realtime</a>
               <a href={url('stage/examples/')}>Showcase</a>
               <a href={url('agents/')}>Agent Skills</a>
               <a href="https://github.com/botiverse-play/holt" target="_blank" rel="noreferrer">GitHub</a>
