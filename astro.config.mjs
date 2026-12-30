@@ -168,6 +168,15 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Realtime & Collaboration',
+          items: [
+            { label: 'Overview', slug: 'realtime' },
+            { label: 'Server, Client & Wire', slug: 'realtime/server-and-client' },
+            { label: 'Games', slug: 'realtime/games' },
+            { label: 'Meetings, Whiteboards & Space', slug: 'realtime/collaboration' },
+          ],
+        },
+        {
           label: '@holtjs/live',
           items: [
             { label: 'Voice & Dictation SDK', slug: 'live' },
